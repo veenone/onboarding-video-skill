@@ -2,7 +2,7 @@
 
 A Claude Code skill that builds a narrated onboarding, product-tour or "what's new" video (1080p MP4) for an application, from its docs, changelog and screenshots.
 
-One `storyboard.json` becomes the video: a title card, an agenda, animated archify diagram clips with camera focus, real screenshots as the walkthrough, a closing card, and [Kokoro-82M](https://github.com/thewh1teagle/kokoro-onnx) text-to-speech narration, all in a brand palette. The build also writes MP4 chapters (and a chapters list), and a script writes SRT subtitles.
+One `storyboard.json` becomes the video: a title card, an agenda, animated [archify](https://github.com/tt-a1i/archify) diagram clips with camera focus, real screenshots as the walkthrough, a closing card, and [Kokoro-82M](https://github.com/thewh1teagle/kokoro-onnx) text-to-speech narration, all in a brand palette and all running on your machine. The build also writes MP4 chapters (and a chapters list), and a script writes SRT subtitles.
 
 ## Install
 
@@ -10,6 +10,10 @@ One `storyboard.json` becomes the video: a title card, an agenda, animated archi
 git clone <this repository> ~/.claude/skills/onboarding-video
 bash ~/.claude/skills/onboarding-video/scripts/setup_tts.sh   # once: Kokoro-82M into ~/.cache/onboarding-video/tts
 ```
+
+Setup is the only step that needs the network (it downloads the Kokoro model, about 340 MB, and its Python packages). To install without one, put `kokoro-v1.0.onnx` and `voices-v1.0.bin` in a folder, with the wheels of `kokoro-onnx` and `soundfile` and their dependencies, and run `KOKORO_SRC=<folder> bash scripts/setup_tts.sh`.
+
+Once installed, building a video, chapters and subtitles use nothing online: no web fonts, no calls to a service. I checked a card, a diagram and a screenshot clip with the network cut off.
 
 It needs `ffmpeg`, `node`, Chrome or Chromium, and the companion `archify` skill (for the diagram clips) at `~/.claude/skills/archify`.
 
@@ -23,3 +27,7 @@ python3 scripts/subtitles.py <folder>/storyboard.json <folder>/<video>.timeline.
 ```
 
 `references/storyboard.md` lists every storyboard field, and `assets/` has an example storyboard and diagram. Card decoration (`corner` or `chevrons`), chapters and subtitle spelling are all storyboard keys.
+
+## Licence
+
+Apache License 2.0, see `LICENSE`. The Kokoro model and the `kokoro-onnx`, `archify` and `ffmpeg` it uses are separate projects with their own licences; this repository does not include them.
