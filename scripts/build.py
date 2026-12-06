@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright 2026 Achmad Fienan Rahardianto
+# SPDX-License-Identifier: Apache-2.0
 """Build a narrated onboarding video from a storyboard.
 
 Narration is Kokoro-82M, diagram clips come from `archify story video`, cards and

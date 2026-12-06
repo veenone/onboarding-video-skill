@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright 2026 Achmad Fienan Rahardianto
+# SPDX-License-Identifier: Apache-2.0
 """Write an SRT file for a built video from its storyboard and timeline.
 
 usage: subtitles.py <storyboard.json> <video.timeline.json> [out.srt]

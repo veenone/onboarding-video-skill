@@ -30,4 +30,4 @@ python3 scripts/subtitles.py <folder>/storyboard.json <folder>/<video>.timeline.
 
 ## Licence
 
-Apache License 2.0, see `LICENSE`. The Kokoro model and the `kokoro-onnx`, `archify` and `ffmpeg` it uses are separate projects with their own licences; this repository does not include them.
+Apache License 2.0, see `LICENSE`. Copyright 2026 Achmad Fienan Rahardianto. `NOTICE` lists the copyright holders and licences of everything the skill runs (archify, the Kokoro model, kokoro-onnx, espeak-ng, ffmpeg, Chromium and more); this repository includes none of it.

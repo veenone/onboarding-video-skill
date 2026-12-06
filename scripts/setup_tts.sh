@@ -1,4 +1,6 @@
 #!/bin/bash
+# Copyright 2026 Achmad Fienan Rahardianto
+# SPDX-License-Identifier: Apache-2.0
 # Installs Kokoro-82M (ONNX build) into a private venv, once. This is the only step that can need the network;
 # building videos afterwards uses nothing online.
 # usage: setup_tts.sh [dir]   (default ~/.cache/onboarding-video/tts)

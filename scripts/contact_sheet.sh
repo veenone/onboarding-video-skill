@@ -1,4 +1,6 @@
 #!/bin/bash
+# Copyright 2026 Achmad Fienan Rahardianto
+# SPDX-License-Identifier: Apache-2.0
 # Review aid: one frame from the middle of every clip, tiled into sheets of 9, plus a background-colour sample (right edge, upper third) per frame.
 # usage: contact_sheet.sh <video.mp4> <video.timeline.json> <out-dir>
 set -euo pipefail
